@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "securesystemslib-qstate"
+version = "0.1.0"
+description = "Post-quantum hybrid signer and key for the securesystemslib Signer API (python-tuf, in-toto, DSSE): ML-DSA + SLH-DSA in one signature, via qstate. qstate's own scheme, not standard ML-DSA."
+readme = "docs/index.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Matthew Busel" }]
+keywords = ["securesystemslib", "tuf", "in-toto", "dsse", "post-quantum", "ml-dsa", "slh-dsa", "signing", "qstate"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = ["securesystemslib>=1.6", "qstate-pq>=0.1.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "tuf>=6"]
+
+[project.urls]
+Source = "https://github.com/Mattbusel/securesystemslib-qstate"
+Changelog = "https://github.com/Mattbusel/securesystemslib-qstate/blob/main/CHANGELOG.md"
+qstate = "https://github.com/Mattbusel/qstate"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/securesystemslib_qstate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
